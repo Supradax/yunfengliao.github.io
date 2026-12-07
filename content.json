@@ -13,16 +13,17 @@
       ],
       "year": 2026,
       "type": "preprint",
-      "venue": "Zenodo",
-      "url": "https://zenodo.org/records/24298246",
+      "venue": "Arxiv",
+      "url": "https://arxiv.org/abs/2612.06344",
       "pdf": "assets/WoGLS-WoGSt.pdf",
       "teaser": "assets/empty.webp",
-      "summary": "",
+      "summary": "Extend WoS and WoSt to higher-order kinetic diffusion where stochastic forcing results in velocity diffusion,  accommodating various scattering boundary conditions and also admitting extensions to classical Dirichlet, Neumann and Robin conditions.",
       "keywords": [
         "Walk on Spheres"
       ],
       "labels": [],
-      "month": "November"
+      "month": "November",
+      "bibtex": "@misc{liao2026spheresstarsunifiedgaussian,\n      title={Beyond Spheres and Stars: Unified Gaussian Level-Set Walks for Higher-Order Kinetic Diffusion}, \n      author={Yunfeng Liao and Xiucheng Li},\n      year={2026},\n      eprint={2612.06344},\n      archivePrefix={arXiv},\n      primaryClass={cs.GR},\n      url={https://arxiv.org/abs/2612.06344}, \n}"
     },
     {
       "id": "skeletons",
@@ -157,6 +158,11 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12",
+      "text": "One new preprint on Monte Carlo PDE solvers: [Unified Gaussian Level-Set Walks for Higher-Order Kinetic Diffusion](https://arxiv.org/abs/2612.06344)",
+      "tag": "PREPRINTS"
+    },
     {
       "date": "2026-10",
       "tag": "PREPRINTS",

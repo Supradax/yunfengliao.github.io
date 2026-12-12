@@ -60,3 +60,6 @@ h1{font-size:46px;letter-spacing:-1.8px;margin-bottom:8px}.role{font-size:16px;m
 
 .nav-wrap nav{margin-left:auto}
 @media(max-width:800px){.nav-wrap{padding-top:0}}
+
+.wordmark{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.wordmark img{display:block;flex:none}
+@media(max-width:800px){.nav-wrap{padding-top:15px}}

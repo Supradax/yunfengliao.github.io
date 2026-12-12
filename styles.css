@@ -57,3 +57,6 @@ h1{font-size:46px;letter-spacing:-1.8px;margin-bottom:8px}.role{font-size:16px;m
 .profile-links .profile-email .email-address{font-size:.9em;font-weight:400;text-decoration:underline;text-underline-offset:4px}
 
 .profile-links a:hover{text-decoration:none}
+
+.nav-wrap nav{margin-left:auto}
+@media(max-width:800px){.nav-wrap{padding-top:0}}

@@ -212,7 +212,7 @@
         },
         {
           "label": "Email",
-          "url": "#contact",
+          "url": "mailto:yunfeng04@foxmail.com",
           "external": false
         }
       ],

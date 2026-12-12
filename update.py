@@ -14,8 +14,8 @@ def text(value):
 
 def url(value):
     value = str(value)
-    if not value or value.startswith(("//", "/")) or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", value) and not value.startswith(("https://", "http://")):
-        raise ValueError("Use an https:// URL or a relative asset path: " + value)
+    if not value or value.startswith(("//", "/")) or re.match(r"[a-zA-Z][a-zA-Z0-9+.-]*:", value) and not value.startswith(("https://", "http://", "mailto:")):
+        raise ValueError("Use an https:// URL, mailto: link, or a relative asset path: " + value)
     return text(value)
 
 def link(href, label):
@@ -68,7 +68,11 @@ def about_html(site):
     links=[]
     for item in about["links"]:
         href=url(item["url"]); target=' target="_blank" rel="noopener"' if item.get("external") else ""
-        links.append(f'<a href="{href}"{target}>{text(item["label"])} <span aria-hidden="true">↗</span></a>')
+        if item["url"].startswith("mailto:"):
+            address = text(item["url"][len("mailto:"):].split("?", 1)[0])
+            links.append(f'<a class="profile-email" href="{href}"{target}>{text(item["label"])} <span class="email-address">{address}</span></a>')
+        else:
+            links.append(f'<a href="{href}"{target}>{text(item["label"])} <span aria-hidden="true">↗</span></a>')
     description=render_parts(about["description"].get("parts", [])) if isinstance(about["description"],dict) else markdown_inline(about["description"])
     return (f'<h1>{text(about["name"])}<span class="name-alias">({text(about.get("alias", ""))})</span></h1>'
             f'<p class="role">{text(about["role"])} <span>·</span> {text(about["institution"])}</p>'

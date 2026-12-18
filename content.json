@@ -183,6 +183,11 @@
   "news": [
     {
       "date": "2026-12",
+      "text": "[Conservative Local-Global Transport](https://openreview.net/forum?id=IIkbYgIjIZ) has been accepted by ICLR 2027.",
+      "tag": "ICLR"
+    },
+    {
+      "date": "2026-12",
       "text": "One new preprint on Monte Carlo PDE solvers: [Unified Gaussian Level-Set Walks for Higher-Order Kinetic Diffusion](https://arxiv.org/abs/2612.06344)",
       "tag": "PREPRINTS"
     },

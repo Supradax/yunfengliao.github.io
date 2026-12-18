@@ -19,14 +19,14 @@ class LocalReferences(HTMLParser):
     def __init__(self):
         super().__init__()
         self.paths = set()
+    def add_path(self, value):
+        parsed = urlsplit(value)
+        if not parsed.scheme and not parsed.netloc and parsed.path:
+            self.paths.add(unquote(parsed.path))
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
-            if key not in ("src", "href") or not value:
-                continue
-            parsed = urlsplit(value)
-            if parsed.scheme or parsed.netloc or not parsed.path:
-                continue
-            self.paths.add(unquote(parsed.path))
+            if key in ("src", "href") and value:
+                self.add_path(value)
 
 def payload_files(root):
     files = {"index.html", "styles.css", "site.js", "content.json", "update.py",
@@ -34,6 +34,10 @@ def payload_files(root):
              ".nojekyll", ".gitignore"}
     parser = LocalReferences()
     parser.feed((root / "index.html").read_text(encoding="utf-8"))
+    # The page links to the generated PNG. Keep the original for future rebuilds.
+    content = json.loads((root / "content.json").read_text(encoding="utf-8-sig"))
+    for paper in content["publications"]:
+        parser.add_path(paper["teaser"].strip().replace("\\", "/"))
     files.update(parser.paths)
     manifest = root / "redirects.json"
     if manifest.is_file():

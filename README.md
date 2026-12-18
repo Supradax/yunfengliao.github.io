@@ -1,6 +1,6 @@
 # Yunfeng Liao — Academic Homepage
 
-Local static website; no build or third-party dependencies.
+Static website with no browser dependencies. Rebuild locally with Python; new PDF thumbnails use Poppler or Ghostscript.
 
 ## Preview
 
@@ -74,6 +74,12 @@ No GitHub push, registration, or deployment performed. Original archive preserve
 
 必填：id（唯一）、title、authors（完整姓名数组）、year、type、venue、url、teaser。
 可选：summary、pdf、code、project、keywords（自定义关键词数组）、labels（自定义色块标签数组，如 ["Spotlight", "Oral"]）、month、bibtex（可粘贴官方引用，覆盖自动生成的简要引用）。
+
+**缩略图路径（Teaser）**：将文件放进 `assets/`，在编辑器或 JSON 的 `teaser` 字段中填写相对路径，例如 `assets/figure.jpg`、`assets/figure.jpeg`、`assets/figure.png`、`assets/figure.webp` 或 `assets/figure.pdf`。
+
+图片直接显示。填写本地 PDF 路径时，保存、更新或发布都会自动将第一页按原比例转为 PNG，存入 `assets/teasers/`。相同内容复用已有缩略图；替换同名 PDF 后再次保存即可更新。发布时会带上原始 PDF 和生成的 PNG。论文全文链接单独填写在 `pdf` 字段中。
+
+首次转换新的 PDF 需要系统能找到 Poppler 的 `pdftoppm` 或 Ghostscript（`gswin64c`、`gswin32c` 或 `gs`），无需安装额外 Python 包。
 
 type 可用 journal / conference / preprint。Journal 已预留，0 篇时自动不显示；新增 journal 条目并运行更新即可出现。一个论文可以有多个关键词，例如 "keywords": ["Walk on Spheres", "Geometry"]。关键词按钮自动生成，可以同时按论文类型和关键词筛选。
 

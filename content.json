@@ -5,6 +5,29 @@
   },
   "publications": [
     {
+      "id": "new-1797597919421",
+      "title": "Conservative Local-Global Transport: Mesh-Local Convolution and Scalable Linear Attention for Neural Lagrangian Simulation",
+      "authors": [
+        "Yunfeng Liao*",
+        "Yecong Ding*",
+        "Xiucheng Li",
+        "Xinyang Chen",
+        "Liqiang Nie"
+      ],
+      "year": 2026,
+      "type": "conference",
+      "venue": "ICLR 2027",
+      "url": "https://openreview.net/forum?id=IIkbYgIjIZ",
+      "pdf": "",
+      "teaser": "assets/Conservative Local-Global Transport.pdf",
+      "summary": "Proposed a conservative local-global transport framework for neural Lagrangian simulation, combining mesh-local convolution with scalable linear attention to capture local and long-range interactions while preserving conservation and non-negativity properties.",
+      "keywords": [
+        "Neural Simulation"
+      ],
+      "labels": [],
+      "month": "December"
+    },
+    {
       "id": "new-1794895337094",
       "title": "Beyond Spheres and Stars: Unified Gaussian Level-Set Walks for Higher-Order Kinetic Diffusion",
       "authors": [

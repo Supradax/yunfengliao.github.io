@@ -1,9 +1,14 @@
-"""Rebuild news/publications from content.json; Python 3, no packages required."""
+"""Rebuild the homepage. PDF teasers use Poppler or Ghostscript locally."""
 from pathlib import Path
 from html import escape
 from collections import Counter
+from hashlib import sha256
+from tempfile import TemporaryDirectory
+from urllib.parse import unquote, urlsplit
 import json
 import re
+import shutil
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
@@ -101,6 +106,52 @@ def page_size(value):
         raise ValueError("Page size must be an integer between 1 and 100")
     return value
 
+def render_pdf_teaser(source, target):
+    poppler = shutil.which("pdftoppm")
+    if poppler:
+        command = [poppler, "-f", "1", "-l", "1", "-singlefile", "-cropbox",
+                   "-scale-to", "1024", "-png", str(source), "preview"]
+    else:
+        gs = shutil.which("gswin64c") or shutil.which("gswin32c") or shutil.which("gs")
+        if not gs:
+            raise ValueError("PDF teasers require Poppler (pdftoppm) or Ghostscript on PATH.")
+        command = [gs, "-q", "-dSAFER", "-dFirstPage=1", "-dLastPage=1", "-dUseCropBox",
+                   "-sDEVICE=png16m", "-r144", "-dTextAlphaBits=4", "-dGraphicsAlphaBits=4",
+                   "-o", "preview.png", "-f", str(source)]
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=target.parent) as temp:
+        try:
+            result = subprocess.run(command, cwd=temp, capture_output=True, timeout=45)
+        except subprocess.TimeoutExpired as exc:
+            raise ValueError(f"Timed out rendering PDF teaser: {source.name}") from exc
+        preview = Path(temp) / "preview.png"
+        if result.returncode or not preview.is_file() or not preview.stat().st_size:
+            raise ValueError(f"Cannot render the first page of {source.name}. Check that the PDF is valid and unlocked.")
+        preview.replace(target)
+
+def teaser_url(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Each publication needs a teaser image or PDF path.")
+    value = value.strip().replace("\\", "/")
+    parsed = urlsplit(value)
+    path = unquote(parsed.path)
+    if not path.lower().endswith(".pdf"):
+        return url(value)
+
+    if parsed.scheme or parsed.netloc or Path(path).anchor:
+        raise ValueError("Use a local relative path for PDF teasers, e.g. assets/figure.pdf")
+    source = (ROOT / path).resolve()
+    if not source.is_relative_to(ROOT) or ".git" in source.parts or not source.is_file():
+        raise ValueError("Missing or invalid PDF teaser: " + value)
+
+    # A replacement PDF gets a fresh URL even when its filename stays the same.
+    digest = sha256(source.read_bytes()).hexdigest()[:20]
+    target = ROOT / "assets" / "teasers" / (digest + ".png")
+    if not target.is_file():
+        render_pdf_teaser(source, target)
+    return url(target.relative_to(ROOT).as_posix())
+
 def publications(items, per_page=4):
     counts = Counter()
     keywords = Counter()
@@ -152,7 +203,7 @@ def publications(items, per_page=4):
         if tags:
             links += '<span class="paper-topics">' + ' · '.join(text(t) for t in tags) + '</span>'
         links += '<details><summary>BibTeX</summary><pre>' + text(bib) + '</pre></details>'
-        rows.append(f'<article class="paper" data-kind="{kind}" data-keywords="{tags_attribute}"><a class="teaser" href="{url(item["url"])}" target="_blank" rel="noopener"><img src="{url(item["teaser"])}" alt="Figure from {title}" loading="lazy"></a><div class="paper-body"><p class="venue">{venue}{badge}</p><h3>{link(item["url"],item["title"])}</h3><p class="authors">{authors}</p><p class="paper-summary">{text(item.get("summary",""))}</p><div class="paper-links">{links}</div></div><span class="paper-year"><span class="paper-date">{text(MONTH_ABBREVIATIONS.get(item.get("month", ""), item.get("month", "")) + " " + str(item["year"]))}</span></span></article>')
+        rows.append(f'<article class="paper" data-kind="{kind}" data-keywords="{tags_attribute}"><a class="teaser" href="{url(item["url"])}" target="_blank" rel="noopener"><img src="{teaser_url(item["teaser"])}" alt="Figure from {title}" loading="lazy"></a><div class="paper-body"><p class="venue">{venue}{badge}</p><h3>{link(item["url"],item["title"])}</h3><p class="authors">{authors}</p><p class="paper-summary">{text(item.get("summary",""))}</p><div class="paper-links">{links}</div></div><span class="paper-year"><span class="paper-date">{text(MONTH_ABBREVIATIONS.get(item.get("month", ""), item.get("month", "")) + " " + str(item["year"]))}</span></span></article>')
     buttons = f'<button type="button" aria-pressed="true" data-filter="all">All work <span>{len(items)}</span></button>'
     for kind, label in (("journal", "Journal papers"), ("conference", "Conference papers"), ("preprint", "Preprints")):
         if counts[kind]:

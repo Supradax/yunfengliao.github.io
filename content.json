@@ -28,6 +28,26 @@
       "month": "December"
     },
     {
+      "id": "new-1797704698117",
+      "title": "Constellations of Clusters: Coupling Random Walks for Multi-Query Monte Carlo PDE Solvers",
+      "authors": [
+        "Yunfeng Liao",
+        "Xiucheng Li"
+      ],
+      "year": 2026,
+      "type": "preprint",
+      "venue": "",
+      "url": "https://arxiv.org/abs/2612.21450",
+      "pdf": "",
+      "teaser": "assets/empty.webp",
+      "summary": "Discussed how to achieve overall MSE across multi-queries in Monte Carlo PDE solvers with limited computation overhead by proper sample allocation and building difference topology. ",
+      "keywords": [
+        "Walk on Spheres"
+      ],
+      "labels": [],
+      "month": "December"
+    },
+    {
       "id": "new-1794895337094",
       "title": "Beyond Spheres and Stars: Unified Gaussian Level-Set Walks for Higher-Order Kinetic Diffusion",
       "authors": [
